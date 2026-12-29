@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ModelosRouteImport } from './routes/modelos'
+import { Route as OcRouteImport } from './routes/oc'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as EditorProjectIdRouteImport } from './routes/editor.$projectId'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const ModelosRoute = ModelosRouteImport.update({
   id: '/modelos',
   path: '/modelos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OcRoute = OcRouteImport.update({
+  id: '/oc',
+  path: '/oc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanosRoute = PlanosRouteImport.update({
@@ -38,12 +44,14 @@ const EditorProjectIdRoute = EditorProjectIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/modelos': typeof ModelosRoute
+  '/oc': typeof OcRoute
   '/planos': typeof PlanosRoute
   '/editor/$projectId': typeof EditorProjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/modelos': typeof ModelosRoute
+  '/oc': typeof OcRoute
   '/planos': typeof PlanosRoute
   '/editor/$projectId': typeof EditorProjectIdRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/modelos': typeof ModelosRoute
+  '/oc': typeof OcRoute
   '/planos': typeof PlanosRoute
   '/editor/$projectId': typeof EditorProjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/modelos' | '/planos' | '/editor/$projectId'
+  fullPaths: '/' | '/modelos' | '/oc' | '/planos' | '/editor/$projectId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/modelos' | '/planos' | '/editor/$projectId'
-  id: '__root__' | '/' | '/modelos' | '/planos' | '/editor/$projectId'
+  to: '/' | '/modelos' | '/oc' | '/planos' | '/editor/$projectId'
+  id: '__root__' | '/' | '/modelos' | '/oc' | '/planos' | '/editor/$projectId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ModelosRoute: typeof ModelosRoute
+  OcRoute: typeof OcRoute
   PlanosRoute: typeof PlanosRoute
   EditorProjectIdRoute: typeof EditorProjectIdRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/modelos'
       fullPath: '/modelos'
       preLoaderRoute: typeof ModelosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oc': {
+      id: '/oc'
+      path: '/oc'
+      fullPath: '/oc'
+      preLoaderRoute: typeof OcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/planos': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ModelosRoute: ModelosRoute,
+  OcRoute: OcRoute,
   PlanosRoute: PlanosRoute,
   EditorProjectIdRoute: EditorProjectIdRoute,
 }
